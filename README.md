@@ -96,3 +96,25 @@ The objective of Canvas AI is to create an accessible and user-friendly AI creat
 
 Internship Project – AI Creative Studio
 
+## Version 1 – Current Implementation
+
+- Responsive AI creative studio interface.
+- Prompt input for creative image ideas.
+- AI agent API integration using fal.ai.
+- Demo Mode with sample image preview.
+- Image download functionality.
+- Image regeneration.
+- Chat history saved using localStorage.
+- Delete individual prompts and clear chat history.
+- Input validation and error handling.
+- Image and Video mode selection (Video coming soon).
+
+**Note:** Live image generation is integrated with fal.ai, but currently requires an account balance. Demo Mode allows users to test the interface without credits.
+
+## Version 2 – Planned Improvements
+
+1. **Reliable live AI image generation:** Enable users to generate original images directly from their prompts.
+2. **Video generation:** Allow users to create short videos from text prompts.
+3. **User authentication:** Provide secure individual user accounts.
+4. **Cloud-based chat history:** Allow users to access their creations across devices.
+5. **Advanced generation controls:** Add options for image style, dimensions, and quality.

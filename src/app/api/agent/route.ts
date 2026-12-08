@@ -42,24 +42,28 @@ export async function POST(request: Request) {
       message: "Your image was generated successfully!",
     });
 
-  } catch (error) {
+    } catch (error) {
     console.error("fal image generation error:", error);
+
+    const falError = error as {
+      status?: number;
+      body?: { detail?: string };
+    };
+
+    const isInsufficientBalance =
+      falError.status === 403 &&
+      falError.body?.detail?.includes("Exhausted balance");
 
     return Response.json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Image generation failed.",
+        error: isInsufficientBalance
+          ? "Live image generation is unavailable because your fal.ai account has no remaining balance. Please use Demo Mode for now."
+          : error instanceof Error
+          ? error.message || "Image generation failed."
+          : "Image generation failed.",
       },
-      { status: 500 }
+      { status: isInsufficientBalance ? 403 : 500 }
     );
   }
 }
 
-export async function GET() {
-  return Response.json({
-    status: "API is working",
-    falKeyConfigured: Boolean(process.env.FAL_KEY),
-  });
-}

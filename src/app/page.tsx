@@ -11,7 +11,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [chatHistory, setChatHistory] = useState<string[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
-  const [demoMode, setDemoMode] = useState(true);
+  const [demoMode, setDemoMode] = useState(false);
    
   useEffect(() => {
   const savedHistory = localStorage.getItem("canvas-ai-history");
@@ -205,7 +205,28 @@ setChatHistory((prev) => [
               placeholder="Describe what you want to create..."
               className="w-full bg-transparent resize-none outline-none min-h-28 text-white placeholder-gray-500"
             />
+<div className="flex items-center justify-between mb-3">
+  <span className="text-sm text-gray-400">
+    Demo Mode
+  </span>
 
+  <button
+    type="button"
+    onClick={() => {
+      setDemoMode((prev) => !prev);
+      setError("");
+      setImageUrl("");
+      setAgentResponse("");
+    }}
+    className={`rounded-lg px-4 py-2 text-sm border transition ${
+      demoMode
+        ? "bg-green-500/20 text-green-300 border-green-500/30"
+        : "bg-white/5 text-gray-400 border-white/10"
+    }`}
+  >
+    {demoMode ? "ON ✓" : "OFF"}
+  </button>
+</div>
             
 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
   <div className="flex gap-2">
