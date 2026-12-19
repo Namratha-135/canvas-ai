@@ -118,3 +118,10 @@ Internship Project – AI Creative Studio
 3. **User authentication:** Provide secure individual user accounts.
 4. **Cloud-based chat history:** Allow users to access their creations across devices.
 5. **Advanced generation controls:** Add options for image style, dimensions, and quality.
+
+## Live Demo
+
+Live Application: https://canvas-ai-1mft.vercel.app/
+
+Login is required to access the application.
+Demo credentials will be shared separately for evaluation.
